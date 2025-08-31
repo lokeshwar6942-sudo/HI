@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tools Pack - Your Modern Multi-Tool Website</title>
+    <meta name="description" content="A collection of 13+ modern, responsive, and fast web tools. Includes a calculator, unit converter, text utilities, encoders, generators, and more. All in one place.">
+    <meta name="keywords" content="tools, web tools, developer tools, online tools, calculator, converter, password generator, json formatter, base64, image resizer">
+    
+    <!-- Google Ads Placeholder -->
+    <!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-YOUR_CLIENT_ID" crossorigin="anonymous"></script> -->
+
+    <style>
+        /* ------------------- */
+        /* --- CSS Reset & Globals --- */
+        /* ------------------- */
+        :root {
+            --bg-color: #1E1E2F;
+            --card-bg: #2D2D44;
+            --primary-color: #4A90E2;
+            --primary-hover: #5aa1f5;
+            --text-color: #E0E0E0;
+            --text-muted: #a0a0b0;
+            --border-color: #40405A;
+            --success-color: #4CAF50;
+            --error-color: #F44336;
+            --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            font-size: 16px;
+        }
+
+        /* ------------------- */
+        /* --- Layout & Structure --- */
+        /* ------------------- */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        header h1 {
+            font-size: 2rem;
+            color: var(--primary-color);
+        }
+
+        .search-container {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        #search-bar {
+            width: 100%;
+            padding: 0.75rem 1rem 0.75rem 2.5rem; /* Left padding for icon */
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-color);
+            font-size: 1rem;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        #search-bar:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.3);
+        }
+        
+        .search-container::before {
+            content: '🔍';
+            position: absolute;
+            left: 0.8rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 1rem;
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.5rem;
+        }
+
+        /* ------------------- */
+        /* --- Tool Card Styling --- */
+        /* ------------------- */
+        .tool-card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s, box-shadow 0.3s;
+            overflow: hidden;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .tool-card h2 {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 0.75rem;
+        }
+
+        .tool-card .tool-content {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        /* ------------------- */
+        /* --- Form & UI Elements --- */
+        /* ------------------- */
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        label {
+            font-weight: 500;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        input[type="color"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 0.75rem;
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            color: var(--text-color);
+            font-size: 1rem;
+            font-family: var(--font-family);
+            transition: border-color 0.3s;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        button {
+            padding: 0.75rem 1.5rem;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.1s;
+        }
+
+        button:hover {
+            background-color: var(--primary-hover);
+        }
+        
+        button:active {
+            transform: scale(0.98);
+        }
+
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .output-area {
+            background-color: var(--bg-color);
+            padding: 1rem;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            word-wrap: break-word;
+            white-space: pre-wrap;
+            min-height: 40px;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 0.95rem;
+            user-select: all;
+        }
+        
+        .output-area.success { border-left: 3px solid var(--success-color); }
+        .output-area.error { border-left: 3px solid var(--error-color); }
+
+        /* ------------------- */
+        /* --- Specific Tool Styles --- */
+        /* ------------------- */
+        /* Calculator */
+        .calculator-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.5rem;
+        }
+        .calculator-grid button {
+            font-size: 1.2rem;
+            padding: 1rem;
+        }
+        .calculator-grid .op-btn { background-color: #3a3a52; }
+        .calculator-grid .op-btn:hover { background-color: #4a4a6a; }
+        .calculator-grid .eq-btn { background-color: var(--success-color); grid-column: span 2; }
+        .calculator-grid .eq-btn:hover { background-color: #5cb85c; }
+
+        /* Unit Converter */
+        .converter-group {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+        .converter-group select { flex: 1; }
+        .converter-group input { flex: 2; }
+
+        /* Password Generator */
+        .options-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+        }
+
+        /* Color Picker */
+        .color-preview {
+            width: 100%;
+            height: 60px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 1rem;
+        }
+        .contrast-result { font-weight: bold; }
+
+        /* Timer */
+        .timer-display {
+            font-size: 2.5rem;
+            font-weight: bold;
+            text-align: center;
+            font-family: "Courier New", Courier, monospace;
+        }
+
+        /* ------------------- */
+        /* --- Command Palette --- */
+        /* ------------------- */
+        #command-palette-overlay {
+            position: fixed;
+            inset: 0;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding-top: 10vh;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s, visibility 0.3s;
+        }
+        #command-palette-overlay.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+        #command-palette {
+            width: 90%;
+            max-width: 600px;
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        #command-palette-input {
+            width: 100%;
+            padding: 1rem;
+            font-size: 1.2rem;
+            background-color: transparent;
+            border: none;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-color);
+        }
+        #command-palette-input:focus { outline: none; }
+        #command-palette-results {
+            max-height: 40vh;
+            overflow-y: auto;
+        }
+        .command-item {
+            padding: 0.75rem 1rem;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .command-item:hover, .command-item.selected {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        /* ------------------- */
+        /* --- Utility & Responsive --- */
+        /* ------------------- */
+        .hidden { display: none !important; }
+        .ad-placeholder {
+            background-color: var(--card-bg);
+            border: 1px dashed var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            text-align: center;
+            padding: 1rem;
+            border-radius: 8px;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .search-container {
+                max-width: 100%;
+            }
+            .tools-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Tools Pack</h1>
+            <div class="search-container">
+                <input type="text" id="search-bar" placeholder="Search tools or press Ctrl+K...">
+            </div>
+        </header>
+
+        <main>
+            <!-- Google Ad Placeholder -->
+            <div class="ad-placeholder" style="margin-bottom: 1.5rem;">Google Ad Unit</div>
+
+            <div class="tools-grid" id="tools-grid">
+                
+                <!-- Tool: Calculator -->
+                <article class="tool-card" data-name="Calculator basic arithmetic">
+                    <h2>Calculator</h2>
+                    <div class="tool-content">
+                        <input type="text" id="calc-display" readonly class="output-area" style="text-align: right; font-size: 1.5rem; height: 60px;">
+                        <div id="calc-grid" class="calculator-grid">
+                            <button onclick="calcAppend('7')">7</button>
+                            <button onclick="calcAppend('8')">8</button>
+                            <button onclick="calcAppend('9')">9</button>
+                            <button class="op-btn" onclick="calcAppend('/')">÷</button>
+                            <button onclick="calcAppend('4')">4</button>
+                            <button onclick="calcAppend('5')">5</button>
+                            <button onclick="calcAppend('6')">6</button>
+                            <button class="op-btn" onclick="calcAppend('*')">×</button>
+                            <button onclick="calcAppend('1')">1</button>
+                            <button onclick="calcAppend('2')">2</button>
+                            <button onclick="calcAppend('3')">3</button>
+                            <button class="op-btn" onclick="calcAppend('-')">-</button>
+                            <button onclick="calcAppend('0')">0</button>
+                            <button onclick="calcAppend('.')">.</button>
+                            <button onclick="calcClear()">C</button>
+                            <button class="op-btn" onclick="calcAppend('+')">+</button>
+                            <button class="eq-btn" onclick="calcCalculate()">=</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Tool: Unit Converter -->
+                <article class="tool-card" data-name="Unit Converter length weight temperature">
+                    <h2>Unit Converter</h2>
+                    <div class="tool-content">
+                        <div class="form-group">
+                            <label for="uc-category">Category</label>
+                            <select id="uc-category">
+                                <option value="length">Length</option>
+                                <option value="weight">Weight</option>
+                                <option value="temperature">Temperature</option>
+                            </select>
+                        </div>
+                        <div class="converter-group">
+                            <input type="number" id="uc-input" value="1">
+                            <select id="uc-from"></select>
+                        </div>
+                        <div style="text-align: center; font-size: 1.5rem;">=</div>
+                        <div class="converter-group">
+                            <input type="number" id="uc-output" readonly>
+                            <select id="uc-to"></select>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Tool: Text Utilities -->
+                <article class="tool-card" data-name="Text Utilities uppercase lowercase word count remove spaces">
+                    <h2>Text Utilities</h2>
+                    <div class="tool-content">
+                        <textarea id="text-util-input" placeholder="Enter text here..."></textarea>
+                        <div class="button-group">
+                            <button onclick="textUtilTransform('upper')">Uppercase</button>
+                            <button onclick="textUtilTransform('lower')">Lowercase</button>
+                            <button onclick="textUtilTransform('sentence')">Sentence Case</button>
+                            <button onclick="textUtilTransform('removeSpaces')">Remove Spaces</button>
+                        </div>
+                        <div id="text-util-output" class="output-area">Word Count: 0, Character Count: 0</div>
+                    </div>
+                </article>
+
+                <!-- Tool: Base64 Encode/Decode -->
+                <article class="tool-card" data-name="Base64 Encode Decode">
+                    <h2>Base64 Encoder / Decoder</h2>
+                    <div class="tool-content">
+                        <textarea id="base64-input" placeholder="Input string or Base64..."></textarea>
+                        <div class="button-group">
+                            <button onclick="base64Transform('encode')">Encode</button>
+                            <button onclick="base64Transform('decode')">Decode</button>
+                        </div>
+                        <textarea id="base64-output" class="output-area" readonly placeholder="Output..."></textarea>
+                    </div>
+                </article>
+
+                <!-- Tool: URL Encoder/Decoder -->
+                <article class="tool-card" data-name="URL Encoder Decoder">
+                    <h2>URL Encoder / Decoder</h2>
+                    <div class="tool-content">
+                        <textarea id="url-input" placeholder="Input URL or component..."></textarea>
+                        <div class="button-group">
+                            <button onclick="urlTransform('encode')">Encode</button>
+                            <button onclick="urlTransform('decode')">Decode</button>
+                        </div>
+                        <textarea id="url-output" class="output-area" readonly placeholder="Output..."></textarea>
+                    </div>
+                </article>
+
+                <!-- Tool: JSON Formatter/Validator -->
+                <article class="tool-card" data-name="JSON Formatter Validator">
+                    <h2>JSON Formatter & Validator</h2>
+                    <div class="tool-content">
+                        <textarea id="json-input" placeholder="Paste your JSON here..."></textarea>
+                        <button onclick="formatJSON()">Format / Validate</button>
+                        <div id="json-output" class="output-area" style="min-height: 100px;">Validation status will appear here.</div>
+                    </div>
+                </article>
+
+                <!-- Tool: Password Generator -->
+                <article class="tool-card" data-name="Password Generator">
+                    <h2>Password Generator</h2>
+                    <div class="tool-content">
+                        <div class="form-group">
+                            <label for="pw-length">Length: <span id="pw-length-val">16</span></label>
+                            <input type="range" id="pw-length" min="8" max="64" value="16">
+                        </div>
+                        <div class="options-group">
+                            <label class="checkbox-group"><input type="checkbox" id="pw-upper" checked> Uppercase (A-Z)</label>
+                            <label class="checkbox-group"><input type="checkbox" id="pw-lower" checked> Lowercase (a-z)</label>
+                            <label class="checkbox-group"><input type="checkbox" id="pw-numbers" checked> Numbers (0-9)</label>
+                            <label class="checkbox-group"><input type="checkbox" id="pw-symbols" checked> Symbols (!@#$)</label>
+                        </div>
+                        <button onclick="generatePassword()">Generate Password</button>
+                        <div id="pw-output" class="output-area" style="cursor: pointer;" title="Click to copy">Click Generate...</div>
+                    </div>
+                </article>
+
+                <!-- Tool: UUID Generator -->
+                <article class="tool-card" data-name="UUID Generator v4">
+                    <h2>UUID (v4) Generator</h2>
+                    <div class="tool-content">
+                        <p>Generate a universally unique identifier.</p>
+                        <button onclick="generateUUID()">Generate UUID</button>
+                        <div id="uuid-output" class="output-area" style="cursor: pointer;" title="Click to copy">Click Generate...</div>
+                    </div>
+                </article>
+
+                <!-- Tool: Hash Generator -->
+                <article class="tool-card" data-name="Hash Generator SHA-256">
+                    <h2>Hash Generator (SHA-256)</h2>
+                    <div class="tool-content">
+                        <textarea id="hash-input" placeholder="Enter text to hash..."></textarea>
+                        <button onclick="generateHash()">Generate SHA-256 Hash</button>
+                        <div id="hash-output" class="output-area">Hash output...</div>
+                    </div>
+                </article>
+
+                <!-- Tool: Image Resizer & Compressor -->
+                <article class="tool-card" data-name="Image Resizer Compressor">
+                    <h2>Image Resizer & Compressor</h2>
+                    <div class="tool-content">
+                        <input type="file" id="img-input" accept="image/png, image/jpeg">
+                        <div class="form-group">
+                            <label for="img-width">Max Width (px)</label>
+                            <input type="number" id="img-width" value="800">
+                        </div>
+                        <div class="form-group">
+                            <label for="img-quality">Quality (0.1 - 1.0)</label>
+                            <input type="number" id="img-quality" step="0.1" min="0.1" max="1" value="0.8">
+                        </div>
+                        <button id="img-process-btn" disabled>Process Image</button>
+                        <a id="img-download-link" class="hidden">Download Image</a>
+                        <div id="img-info" class="output-area"></div>
+                    </div>
+                </article>
+
+                <!-- Tool: Color Picker + Contrast Checker -->
+                <article class="tool-card" data-name="Color Picker Contrast Checker">
+                    <h2>Color Picker & Contrast Checker</h2>
+                    <div class="tool-content">
+                        <div class="form-group">
+                            <label for="color-bg">Background Color</label>
+                            <input type="color" id="color-bg" value="#1E1E2F">
+                        </div>
+                        <div class="form-group">
+                            <label for="color-fg">Foreground (Text) Color</label>
+                            <input type="color" id="color-fg" value="#E0E0E0">
+                        </div>
+                        <div id="color-preview" class="color-preview" style="display: flex; align-items: center; justify-content: center; padding: 1rem; text-align: center;">
+                            <span id="contrast-result"></span>
+                        </div>
+                        <div id="color-output" class="output-area"></div>
+                    </div>
+                </article>
+
+                <!-- Tool: Stopwatch & Countdown Timer -->
+                <article class="tool-card" data-name="Stopwatch Countdown Timer">
+                    <h2>Stopwatch & Timer</h2>
+                    <div class="tool-content">
+                        <div class="button-group" style="justify-content: center; margin-bottom: 1rem;">
+                            <button id="timer-mode-stopwatch" class="active">Stopwatch</button>
+                            <button id="timer-mode-countdown">Countdown</button>
+                        </div>
+                        <div id="stopwatch-view">
+                            <div class="timer-display" id="stopwatch-display">00:00:00.000</div>
+                            <div class="button-group" style="margin-top: 1rem;">
+                                <button id="stopwatch-start">Start</button>
+                                <button id="stopwatch-stop" disabled>Stop</button>
+                                <button id="stopwatch-reset" disabled>Reset</button>
+                            </div>
+                        </div>
+                        <div id="countdown-view" class="hidden">
+                            <div class="form-group">
+                                <label for="countdown-input">Set Time (seconds)</label>
+                                <input type="number" id="countdown-input" value="60" min="1">
+                            </div>
+                            <div class="timer-display" id="countdown-display">00:01:00</div>
+                            <div class="button-group" style="margin-top: 1rem;">
+                                <button id="countdown-start">Start</button>
+                                <button id="countdown-stop" disabled>Stop</button>
+                                <button id="countdown-reset">Reset</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Tool: Quick Notes -->
+                <article class="tool-card" data-name="Quick Notes LocalStorage">
+                    <h2>Quick Notes</h2>
+                    <div class="tool-content">
+                        <textarea id="notes-area" placeholder="Your notes are saved automatically in your browser..."></textarea>
+                        <div id="notes-status" style="font-size: 0.8rem; color: var(--text-muted); text-align: right;"></div>
+                    </div>
+                </article>
+
+                <!-- Google Ad Placeholder -->
+                <div class="ad-placeholder">Google Ad Unit</div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Command Palette -->
+    <div id="command-palette-overlay">
+        <div id="command-palette">
+            <input type="text" id="command-palette-input" placeholder="Type a command or search for a tool...">
+            <div id="command-palette-results"></div>
+        </div>
+    </div>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // --- Global Elements & State ---
+        const toolCards = document.querySelectorAll('.tool-card');
+
+        // --- Search Bar Functionality ---
+        const searchBar = document.getElementById('search-bar');
+        searchBar.addEventListener('input', (e) => {
+            const searchTerm = e.target.value.toLowerCase();
+            toolCards.forEach(card => {
+                const toolName = card.dataset.name.toLowerCase();
+                if (toolName.includes(searchTerm)) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+
+        // --- Command Palette (Ctrl+K) ---
+        const paletteOverlay = document.getElementById('command-palette-overlay');
+        const paletteInput = document.getElementById('command-palette-input');
+        const paletteResults = document.getElementById('command-palette-results');
+        let commandItems = [];
+        let selectedCommandIndex = -1;
+
+        function populateCommands() {
+            paletteResults.innerHTML = '';
+            commandItems = [];
+            toolCards.forEach(card => {
+                const toolName = card.querySelector('h2').textContent;
+                const commandItem = document.createElement('div');
+                commandItem.className = 'command-item';
+                commandItem.textContent = toolName;
+                commandItem.onclick = () => {
+                    card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    card.style.boxShadow = '0 0 0 3px var(--primary-color)';
+                    setTimeout(() => card.style.boxShadow = '', 2000);
+                    closeCommandPalette();
+                };
+                paletteResults.appendChild(commandItem);
+                commandItems.push({ element: commandItem, name: toolName.toLowerCase(), card: card });
+            });
+        }
+
+        function filterCommands() {
+            const searchTerm = paletteInput.value.toLowerCase();
+            commandItems.forEach(item => {
+                if (item.name.includes(searchTerm)) {
+                    item.element.style.display = 'block';
+                } else {
+                    item.element.style.display = 'none';
+                }
+            });
+            selectedCommandIndex = -1;
+            updateCommandSelection();
+        }
+        
+        function updateCommandSelection() {
+            const visibleItems = commandItems.filter(item => item.element.style.display !== 'none');
+            visibleItems.forEach((item, index) => {
+                if (index === selectedCommandIndex) {
+                    item.element.classList.add('selected');
+                    item.element.scrollIntoView({ block: 'nearest' });
+                } else {
+                    item.element.classList.remove('selected');
+                }
+            });
+        }
+
+        function openCommandPalette() {
+            paletteOverlay.classList.add('visible');
+            populateCommands();
+            paletteInput.value = '';
+            filterCommands();
+            paletteInput.focus();
+        }
+
+        function closeCommandPalette() {
+            paletteOverlay.classList.remove('visible');
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+                e.preventDefault();
+                openCommandPalette();
+            }
+            if (paletteOverlay.classList.contains('visible')) {
+                if (e.key === 'Escape') closeCommandPalette();
+                if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+                    e.preventDefault();
+                    const visibleItems = commandItems.filter(item => item.element.style.display !== 'none');
+                    if (visibleItems.length === 0) return;
+                    
+                    if (e.key === 'ArrowDown') {
+                        selectedCommandIndex = (selectedCommandIndex + 1) % visibleItems.length;
+                    } else {
+                        selectedCommandIndex = (selectedCommandIndex - 1 + visibleItems.length) % visibleItems.length;
+                    }
+                    updateCommandSelection();
+                }
+                if (e.key === 'Enter') {
+                    const visibleItems = commandItems.filter(item => item.element.style.display !== 'none');
+                    if (selectedCommandIndex > -1 && visibleItems[selectedCommandIndex]) {
+                        visibleItems[selectedCommandIndex].element.click();
+                    }
+                }
+            }
+        });
+        paletteOverlay.addEventListener('click', (e) => {
+            if (e.target === paletteOverlay) closeCommandPalette();
+        });
+        paletteInput.addEventListener('input', filterCommands);
+
+        // --- Helper: Copy to Clipboard ---
+        async function copyToClipboard(element, text) {
+            try {
+                await navigator.clipboard.writeText(text);
+                const originalText = element.textContent;
+                element.textContent = 'Copied!';
+                element.style.color = 'var(--success-color)';
+                setTimeout(() => {
+                    element.textContent = originalText;
+                    element.style.color = '';
+                }, 1500);
+            } catch (err) {
+                console.error('Failed to copy: ', err);
+                const originalText = element.textContent;
+                element.textContent = 'Copy Failed!';
+                element.style.color = 'var(--error-color)';
+                setTimeout(() => {
+                    element.textContent = originalText;
+                    element.style.color = '';
+                }, 1500);
+            }
+        }
+
+        // --- Tool: Calculator ---
+        const calcDisplay = document.getElementById('calc-display');
+        window.calcAppend = (val) => {
+            if (calcDisplay.value === 'Error') calcDisplay.value = '';
+            calcDisplay.value += val;
+        };
+        window.calcClear = () => calcDisplay.value = '';
+        window.calcCalculate = () => {
+            try {
+                // Replace visual operators with functional ones
+                const expression = calcDisplay.value.replace(/÷/g, '/').replace(/×/g, '*');
+                // Use Function constructor for safe evaluation
+                const result = new Function('return ' + expression)();
+                if (isNaN(result) || !isFinite(result)) {
+                    throw new Error("Invalid calculation");
+                }
+                calcDisplay.value = result;
+            } catch (e) {
+                calcDisplay.value = 'Error';
+            }
+        };
+
+        // --- Tool: Unit Converter ---
+        const ucCategory = document.getElementById('uc-category');
+        const ucInput = document.getElementById('uc-input');
+        const ucOutput = document.getElementById('uc-output');
+        const ucFrom = document.getElementById('uc-from');
+        const ucTo = document.getElementById('uc-to');
+        const units = {
+            length: { 'Meters (m)': 1, 'Kilometers (km)': 1000, 'Centimeters (cm)': 0.01, 'Millimeters (mm)': 0.001, 'Miles (mi)': 1609.34, 'Yards (yd)': 0.9144, 'Feet (ft)': 0.3048, 'Inches (in)': 0.0254 },
+            weight: { 'Grams (g)': 1, 'Kilograms (kg)': 1000, 'Milligrams (mg)': 0.001, 'Pounds (lb)': 453.592, 'Ounces (oz)': 28.3495 },
+            temperature: { 'Celsius (°C)': 'c', 'Fahrenheit (°F)': 'f', 'Kelvin (K)': 'k' }
+        };
+        function populateUnits() {
+            const category = ucCategory.value;
+            ucFrom.innerHTML = '';
+            ucTo.innerHTML = '';
+            for (const unit in units[category]) {
+                ucFrom.innerHTML += `<option value="${units[category][unit]}">${unit}</option>`;
+                ucTo.innerHTML += `<option value="${units[category][unit]}">${unit}</option>`;
+            }
+            ucTo.selectedIndex = 1;
+            convertUnits();
+        }
+        function convertUnits() {
+            const category = ucCategory.value;
+            const fromVal = parseFloat(ucInput.value);
+            if (isNaN(fromVal)) { ucOutput.value = ''; return; }
+
+            if (category === 'temperature') {
+                const fromUnit = ucFrom.value;
+                const toUnit = ucTo.value;
+                let tempInC;
+                if (fromUnit === 'f') tempInC = (fromVal - 32) * 5 / 9;
+                else if (fromUnit === 'k') tempInC = fromVal - 273.15;
+                else tempInC = fromVal;
+
+                let result;
+                if (toUnit === 'f') result = (tempInC * 9 / 5) + 32;
+                else if (toUnit === 'k') result = tempInC + 273.15;
+                else result = tempInC;
+                ucOutput.value = result.toFixed(2);
+            } else {
+                const fromUnit = parseFloat(ucFrom.value);
+                const toUnit = parseFloat(ucTo.value);
+                const result = fromVal * fromUnit / toUnit;
+                ucOutput.value = result.toFixed(4);
+            }
+        }
+        ucCategory.addEventListener('change', populateUnits);
+        ucInput.addEventListener('input', convertUnits);
+        ucFrom.addEventListener('change', convertUnits);
+        ucTo.addEventListener('change', convertUnits);
+        populateUnits();
+
+        // --- Tool: Text Utilities ---
+        const textUtilInput = document.getElementById('text-util-input');
+        const textUtilOutput = document.getElementById('text-util-output');
+        window.textUtilTransform = (type) => {
+            let text = textUtilInput.value;
+            switch (type) {
+                case 'upper': text = text.toUpperCase(); break;
+                case 'lower': text = text.toLowerCase(); break;
+                case 'sentence': text = text.toLowerCase().replace(/(^\s*\w|[.!?]\s*\w)/g, c => c.toUpperCase()); break;
+                case 'removeSpaces': text = text.replace(/\s+/g, ' ').trim(); break;
+            }
+            textUtilInput.value = text;
+            updateTextUtilStats();
+        };
+        function updateTextUtilStats() {
+            const text = textUtilInput.value;
+            const wordCount = text.trim().split(/\s+/).filter(word => word.length > 0).length;
+            const charCount = text.length;
+            textUtilOutput.textContent = `Word Count: ${wordCount}, Character Count: ${charCount}`;
+        }
+        textUtilInput.addEventListener('input', updateTextUtilStats);
+
+        // --- Tool: Base64 Encode/Decode ---
+        const base64Input = document.getElementById('base64-input');
+        const base64Output = document.getElementById('base64-output');
+        window.base64Transform = (type) => {
+            try {
+                if (type === 'encode') {
+                    base64Output.value = btoa(base64Input.value);
+                } else {
+                    base64Output.value = atob(base64Input.value);
+                }
+            } catch (e) {
+                base64Output.value = 'Error: Invalid input.';
+            }
+        };
+
+        // --- Tool: URL Encoder/Decoder ---
+        const urlInput = document.getElementById('url-input');
+        const urlOutput = document.getElementById('url-output');
+        window.urlTransform = (type) => {
+            try {
+                if (type === 'encode') {
+                    urlOutput.value = encodeURIComponent(urlInput.value);
+                } else {
+                    urlOutput.value = decodeURIComponent(urlInput.value);
+                }
+            } catch (e) {
+                urlOutput.value = 'Error: Invalid input.';
+            }
+        };
+
+        // --- Tool: JSON Formatter/Validator ---
+        const jsonInput = document.getElementById('json-input');
+        const jsonOutput = document.getElementById('json-output');
+        window.formatJSON = () => {
+            try {
+                const parsed = JSON.parse(jsonInput.value);
+                const formatted = JSON.stringify(parsed, null, 4);
+                jsonInput.value = formatted;
+                jsonOutput.textContent = 'Valid JSON!';
+                jsonOutput.className = 'output-area success';
+            } catch (e) {
+                jsonOutput.textContent = `Invalid JSON: ${e.message}`;
+                jsonOutput.className = 'output-area error';
+            }
+        };
+
+        // --- Tool: Password Generator ---
+        const pwLength = document.getElementById('pw-length');
+        const pwLengthVal = document.getElementById('pw-length-val');
+        const pwOutput = document.getElementById('pw-output');
+        pwLength.addEventListener('input', () => pwLengthVal.textContent = pwLength.value);
+        window.generatePassword = () => {
+            const length = parseInt(pwLength.value);
+            const upper = document.getElementById('pw-upper').checked;
+            const lower = document.getElementById('pw-lower').checked;
+            const numbers = document.getElementById('pw-numbers').checked;
+            const symbols = document.getElementById('pw-symbols').checked;
+            
+            const upperChars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+            const lowerChars = 'abcdefghijklmnopqrstuvwxyz';
+            const numberChars = '0123456789';
+            const symbolChars = '!@#$%^&*()_+[]{}|;:,.<>?';
+
+            let charPool = '';
+            if (upper) charPool += upperChars;
+            if (lower) charPool += lowerChars;
+            if (numbers) charPool += numberChars;
+            if (symbols) charPool += symbolChars;
+
+            if (charPool === '') {
+                pwOutput.textContent = 'Select at least one character set.';
+                return;
+            }
+
+            let password = '';
+            const cryptoArray = new Uint32Array(length);
+            window.crypto.getRandomValues(cryptoArray);
+            for (let i = 0; i < length; i++) {
+                password += charPool[cryptoArray[i] % charPool.length];
+            }
+            pwOutput.textContent = password;
+        };
+        pwOutput.addEventListener('click', () => {
+            if (pwOutput.textContent.length > 25) return; // Don't copy placeholder
+            copyToClipboard(pwOutput, pwOutput.textContent);
+        });
+
+        // --- Tool: UUID Generator ---
+        const uuidOutput = document.getElementById('uuid-output');
+        window.generateUUID = () => {
+            uuidOutput.textContent = crypto.randomUUID();
+        };
+        uuidOutput.addEventListener('click', () => {
+            if (uuidOutput.textContent.length < 36) return; // Don't copy placeholder
+            copyToClipboard(uuidOutput, uuidOutput.textContent);
+        });
+
+        // --- Tool: Hash Generator ---
+        const hashInput = document.getElementById('hash-input');
+        const hashOutput = document.getElementById('hash-output');
+        window.generateHash = async () => {
+            const text = hashInput.value;
+            if (!text) {
+                hashOutput.textContent = 'Input cannot be empty.';
+                return;
+            }
+            const encoder = new TextEncoder();
+            const data = encoder.encode(text);
+            const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+            const hashArray = Array.from(new Uint8Array(hashBuffer));
+            const hashHex = hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+            hashOutput.textContent = hashHex;
+        };
+
+        // --- Tool: Image Resizer & Compressor ---
+        const imgInput = document.getElementById('img-input');
+        const imgWidth = document.getElementById('img-width');
+        const imgQuality = document.getElementById('img-quality');
+        const imgProcessBtn = document.getElementById('img-process-btn');
+        const imgDownloadLink = document.getElementById('img-download-link');
+        const imgInfo = document.getElementById('img-info');
+        let originalFile = null;
+
+        imgInput.addEventListener('change', (e) => {
+            originalFile = e.target.files[0];
+            if (originalFile) {
+                imgProcessBtn.disabled = false;
+                imgInfo.textContent = `Selected: ${originalFile.name} (${(originalFile.size / 1024).toFixed(1)} KB)`;
+                imgDownloadLink.classList.add('hidden');
+            } else {
+                imgProcessBtn.disabled = true;
+            }
+        });
+
+        imgProcessBtn.addEventListener('click', () => {
+            if (!originalFile) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const img = new Image();
+                img.onload = () => {
+                    const canvas = document.createElement('canvas');
+                    const ctx = canvas.getContext('2d');
+                    const maxWidth = parseInt(imgWidth.value) || img.width;
+                    const scale = Math.min(1, maxWidth / img.width);
+                    canvas.width = img.width * scale;
+                    canvas.height = img.height * scale;
+                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                    
+                    const quality = parseFloat(imgQuality.value) || 0.8;
+                    canvas.toBlob((blob) => {
+                        const url = URL.createObjectURL(blob);
+                        imgDownloadLink.href = url;
+                        imgDownloadLink.download = `resized-${originalFile.name}`;
+                        imgDownloadLink.classList.remove('hidden');
+                        imgDownloadLink.textContent = `Download (${(blob.size / 1024).toFixed(1)} KB)`;
+                        const reduction = 100 - (blob.size / originalFile.size * 100);
+                        imgInfo.textContent = `Original: ${(originalFile.size / 1024).toFixed(1)} KB | New: ${(blob.size / 1024).toFixed(1)} KB | Reduction: ${reduction.toFixed(1)}%`;
+                    }, 'image/jpeg', quality);
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(originalFile);
+        });
+
+        // --- Tool: Color Picker & Contrast Checker ---
+        const colorBg = document.getElementById('color-bg');
+        const colorFg = document.getElementById('color-fg');
+        const colorPreview = document.getElementById('color-preview');
+        const contrastResult = document.getElementById('contrast-result');
+        const colorOutput = document.getElementById('color-output');
+
+        function hexToRgb(hex) {
+            const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+            return result ? { r: parseInt(result[1], 16), g: parseInt(result[2], 16), b: parseInt(result[3], 16) } : null;
+        }
+        function luminance(r, g, b) {
+            const a = [r, g, b].map(v => {
+                v /= 255;
+                return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+            });
+            return a[0] * 0.2126 + a[1] * 0.7152 + a[2] * 0.0722;
+        }
+        function checkContrast() {
+            const bgRgb = hexToRgb(colorBg.value);
+            const fgRgb = hexToRgb(colorFg.value);
+            if (!bgRgb || !fgRgb) return;
+
+            colorPreview.style.backgroundColor = colorBg.value;
+            colorPreview.style.color = colorFg.value;
+
+            const lum1 = luminance(bgRgb.r, bgRgb.g, bgRgb.b);
+            const lum2 = luminance(fgRgb.r, fgRgb.g, fgRgb.b);
+            const ratio = lum1 > lum2 ? (lum1 + 0.05) / (lum2 + 0.05) : (lum2 + 0.05) / (lum1 + 0.05);
+            
+            let level = 'Fail';
+            if (ratio >= 7) level = 'AAA';
+            else if (ratio >= 4.5) level = 'AA';
+            else if (ratio >= 3) level = 'AA (Large Text)';
+
+            contrastResult.textContent = `Ratio: ${ratio.toFixed(2)} (${level})`;
+            if (ratio < 4.5) {
+                contrastResult.style.color = 'var(--error-color)';
+            } else {
+                contrastResult.style.color = 'var(--success-color)';
+            }
+            colorOutput.textContent = `BG: ${colorBg.value.toUpperCase()}\nFG: ${colorFg.value.toUpperCase()}`;
+        }
+        colorBg.addEventListener('input', checkContrast);
+        colorFg.addEventListener('input', checkContrast);
+        checkContrast();
+
+        // --- Tool: Stopwatch & Countdown Timer ---
+        const timerModeStopwatch = document.getElementById('timer-mode-stopwatch');
+        const timerModeCountdown = document.getElementById('timer-mode-countdown');
+        const stopwatchView = document.getElementById('stopwatch-view');
+        const countdownView = document.getElementById('countdown-view');
+        
+        // Stopwatch
+        const stopwatchDisplay = document.getElementById('stopwatch-display');
+        const stopwatchStart = document.getElementById('stopwatch-start');
+        const stopwatchStop = document.getElementById('stopwatch-stop');
+        const stopwatchReset = document.getElementById('stopwatch-reset');
+        let stopwatchInterval, stopwatchStartTime;
+
+        stopwatchStart.onclick = () => {
+            stopwatchStartTime = Date.now() - (stopwatchInterval ? (Date.now() - stopwatchStartTime) : 0);
+            stopwatchInterval = setInterval(() => {
+                const elapsed = Date.now() - stopwatchStartTime;
+                stopwatchDisplay.textContent = formatTime(elapsed);
+            }, 10);
+            stopwatchStart.disabled = true;
+            stopwatchStop.disabled = false;
+            stopwatchReset.disabled = false;
+        };
+        stopwatchStop.onclick = () => {
+            clearInterval(stopwatchInterval);
+            stopwatchInterval = null;
+            stopwatchStart.disabled = false;
+            stopwatchStop.disabled = true;
+        };
+        stopwatchReset.onclick = () => {
+            clearInterval(stopwatchInterval);
+            stopwatchInterval = null;
+            stopwatchDisplay.textContent = '00:00:00.000';
+            stopwatchStart.disabled = false;
+            stopwatchStop.disabled = true;
+            stopwatchReset.disabled = true;
+        };
+
+        // Countdown
+        const countdownInput = document.getElementById('countdown-input');
+        const countdownDisplay = document.getElementById('countdown-display');
+        const countdownStart = document.getElementById('countdown-start');
+        const countdownStop = document.getElementById('countdown-stop');
+        const countdownReset = document.getElementById('countdown-reset');
+        let countdownInterval, countdownEndTime, countdownInitialTime;
+
+        function updateCountdownDisplay() {
+            const seconds = parseInt(countdownInput.value) || 0;
+            countdownDisplay.textContent = formatTime(seconds * 1000, false);
+        }
+        countdownInput.addEventListener('input', updateCountdownDisplay);
+
+        countdownStart.onclick = () => {
+            const seconds = parseInt(countdownInput.value);
+            if (seconds <= 0) return;
+            countdownInitialTime = seconds * 1000;
+            countdownEndTime = Date.now() + countdownInitialTime;
+            countdownInterval = setInterval(() => {
+                const remaining = countdownEndTime - Date.now();
+                if (remaining <= 0) {
+                    clearInterval(countdownInterval);
+                    countdownDisplay.textContent = '00:00:00';
+                    countdownDisplay.style.color = 'var(--error-color)';
+                    setTimeout(() => countdownDisplay.style.color = '', 2000);
+                    countdownStart.disabled = false;
+                    countdownStop.disabled = true;
+                    countdownInput.disabled = false;
+                    return;
+                }
+                countdownDisplay.textContent = formatTime(remaining, false);
+            }, 100);
+            countdownStart.disabled = true;
+            countdownStop.disabled = false;
+            countdownInput.disabled = true;
+        };
+        countdownStop.onclick = () => {
+            clearInterval(countdownInterval);
+            countdownStart.disabled = false;
+            countdownStop.disabled = true;
+            countdownInput.disabled = false;
+        };
+        countdownReset.onclick = () => {
+            clearInterval(countdownInterval);
+            updateCountdownDisplay();
+            countdownStart.disabled = false;
+            countdownStop.disabled = true;
+            countdownInput.disabled = false;
+        };
+
+        // Timer Mode Toggle
+        timerModeStopwatch.onclick = () => {
+            stopwatchView.classList.remove('hidden');
+            countdownView.classList.add('hidden');
+            timerModeStopwatch.classList.add('active');
+            timerModeCountdown.classList.remove('active');
+        };
+        timerModeCountdown.onclick = () => {
+            stopwatchView.classList.add('hidden');
+            countdownView.classList.remove('hidden');
+            timerModeStopwatch.classList.remove('active');
+            timerModeCountdown.classList.add('active');
+            updateCountdownDisplay();
+        };
+
+        function formatTime(ms, showMillis = true) {
+            const totalSeconds = Math.floor(ms / 1000);
+            const hours = Math.floor(totalSeconds / 3600).toString().padStart(2, '0');
+            const minutes = Math.floor((totalSeconds % 3600) / 60).toString().padStart(2, '0');
+            const seconds = (totalSeconds % 60).toString().padStart(2, '0');
+            if (showMillis) {
+                const millis = (ms % 1000).toString().padStart(3, '0');
+                return `${hours}:${minutes}:${seconds}.${millis}`;
+            }
+            return `${hours}:${minutes}:${seconds}`;
+        }
+        updateCountdownDisplay();
+
+        // --- Tool: Quick Notes ---
+        const notesArea = document.getElementById('notes-area');
+        const notesStatus = document.getElementById('notes-status');
+        notesArea.value = localStorage.getItem('quickNotes') || '';
+        let saveTimeout;
+        notesArea.addEventListener('input', () => {
+            notesStatus.textContent = 'Saving...';
+            clearTimeout(saveTimeout);
+            saveTimeout = setTimeout(() => {
+                localStorage.setItem('quickNotes', notesArea.value);
+                notesStatus.textContent = `Saved at ${new Date().toLocaleTimeString()}`;
+            }, 500);
+        });
+    });
+    </script>
+</body>
+</html>
